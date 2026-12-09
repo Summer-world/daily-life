@@ -1117,6 +1117,18 @@
   }
   .rc-input:focus { outline: none; border-color: var(--gold); }
   .rc-note { line-height: 1.6; min-height: 2.7rem; }
+
+  /* ============ 今天的流水账 ============ */
+  .daylog-date { font-size: 0.78rem; color: var(--text-hint); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .daylog-link { font: inherit; font-size: 0.74rem; border: 0; background: none; padding: 0; color: var(--text-hint); text-decoration: underline; cursor: pointer; }
+  .daylog-link:hover { color: var(--text-primary); }
+  .daylog .daylog-text { width: 100%; min-height: 9rem; line-height: 1.7; font-size: 0.88rem; resize: vertical; }
+  .daylog-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0.1rem 0 0.5rem; }
+  .daylog-saved { font-size: 0.72rem; color: var(--text-hint); }
+  .daylog-btn { font: inherit; font-size: 0.78rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; }
+  .daylog-btn:hover { border-color: var(--gold); color: var(--text-primary); }
+  .daylog-old-item { padding: 0.5rem 0; border-top: 1px solid var(--border); font-size: 0.82rem; line-height: 1.7; color: var(--text-secondary); white-space: pre-wrap; }
+  .daylog-old-item b { display: block; font-weight: 600; color: var(--text-primary); font-size: 0.76rem; margin-bottom: 2px; }
   .rc-btn {
     width: 100%;
     font-family: inherit;
@@ -1422,6 +1434,7 @@
         <ul class="toc-sub">
           <li><a href="#node-day">🌞 一天的弧线</a></li>
           <li><a href="#node-reading">📖 阅读 10 分钟</a></li>
+          <li><a href="#node-log">📝 今天的流水账</a></li>
         </ul>
       </li>
       <li class="toc-group" data-toc-group="protocols"><a href="#sec-protocols">情境库</a><button class="toc-toggle" type="button" aria-expanded="false" aria-label="展开或收起情境库的卡片">▸</button>
@@ -1439,6 +1452,7 @@
           <li><a href="#protocol-relations">🤝 爱会怎么做</a></li>
           <li><a href="#protocol-noexpect">🌤️ 零期待</a></li>
           <li><a href="#protocol-being">🌊 存在练习</a></li>
+          <li><a href="#protocol-phone">📱 手机习惯</a></li>
           <li><a href="#protocol-garden">🌱 精神花园</a></li>
           <li class="toc-cat">🌹 今日状态</li>
           <li><a href="#protocol-lowenergy">🔋 低电模式</a></li>
@@ -1493,7 +1507,7 @@
       <div class="section-header">
         <span class="num">ii.</span>
         <h2>今日节奏</h2>
-        <span class="desc">2 张 · 一天的弧线 + 阅读 · 点标题展开/收起</span>
+        <span class="desc">3 张 · 一天的弧线 + 阅读 + 流水账 · 点标题展开/收起</span>
       </div>
 
       <div class="timeline">
@@ -1552,6 +1566,34 @@
               <details class="rc-logbox">
                 <summary class="rc-log-title">最近记录</summary>
                 <div class="rc-log" id="rc-log"></div>
+              </details>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3. 今天的流水账（2026-11-17 加：自动存在浏览器里，点「存到电脑」导出给 Claude 读） -->
+        <details class="timeline-node" id="node-log" open>
+          <summary class="node-head">
+            <div class="node-headings">
+              <h3>📝 今天的流水账 <span class="sub">想到什么写什么 · 边写边自动保存</span></h3>
+            </div>
+            <span class="node-arrow">▸</span>
+          </summary>
+          <div class="timeline-node-body">
+            <div class="daylog">
+              <div class="daylog-date"><span id="daylog-date"></span>
+                <button type="button" class="daylog-link" id="daylog-back" hidden>回到今天</button>
+                <button type="button" class="daylog-link" id="daylog-pick-toggle">＋ 补以前的日子</button>
+                <input type="date" id="daylog-pick" class="rc-date" hidden>
+              </div>
+              <textarea id="daylog-text" class="rc-input daylog-text" placeholder="今天发生了什么、想到了什么……"></textarea>
+              <div class="daylog-row">
+                <span class="daylog-saved" id="daylog-saved"></span>
+                <button type="button" class="daylog-btn" id="daylog-export">⬇ 存到电脑</button>
+              </div>
+              <details class="rc-logbox">
+                <summary class="rc-log-title">以前写的</summary>
+                <div class="daylog-old" id="daylog-old"></div>
               </details>
             </div>
           </div>
@@ -1829,6 +1871,32 @@
           </div>
         </details>
 
+        <!-- 手机习惯（2026-12-09 · 《手机上瘾》费伊·贝格蒂 · 零打卡） -->
+        <details class="protocol-card" id="protocol-phone" style="grid-column: 1 / -1;">
+          <summary>
+            <span class="icon">📱</span>
+            <div>
+              <div class="title">手机习惯</div>
+              <div class="hint">老想拿手机、刷了停不下来时翻开 ·《手机上瘾》</div>
+            </div>
+            <span class="arrow">›</span>
+          </summary>
+          <div class="protocol-card-body">
+            <table>
+              <tbody>
+                <tr><td><strong>想拿手机</strong></td><td><strong>先等五分钟</strong>。不是不许看，是等会儿看。</td></tr>
+                <tr><td><strong>拿起来之前</strong></td><td>问一句<strong>"我现在想躲开什么"</strong>：无聊、累、烦、尴尬。</td></tr>
+                <tr><td><strong>要专心做事</strong></td><td><strong>手机放另一个房间</strong>。刚坐下的前几分钟最想拿，过了就好。</td></tr>
+                <tr><td><strong>中间休息</strong></td><td>刷手机不回电。站起来走走、看看远处。</td></tr>
+                <tr><td><strong>晚上累了</strong><br><span class="ck-min">最容易停不下来</span></td><td>这是<strong>低电量</strong>，不是意志力差。规则<strong>白天定好</strong>：几点停、手机在哪充电。</td></tr>
+                <tr><td><strong>睡前</strong></td><td>蓝光不是问题，<strong>挤掉睡觉时间</strong>才是。要看就看平静的。</td></tr>
+                <tr><td><strong>常刷的那个应用</strong></td><td><strong>加一道麻烦</strong>：关通知、挪到最后一屏、退出登录。</td></tr>
+                <tr><td><strong>破功了</strong></td><td>正常。旧习惯删不掉，只会被新的盖住，<strong>接着做</strong>就行。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
         <!-- 精神花园（2026-11-16 从「我的智慧」独立页并进来 · 零打卡） -->
         <details class="protocol-card" id="protocol-garden" style="grid-column: 1 / -1;">
           <summary>
@@ -1950,9 +2018,6 @@
             <span class="le-switch" id="pp-switch" role="switch" aria-checked="false" aria-label="经期前减速状态"><span class="le-knob"></span></span>
           </summary>
           <div class="protocol-card-body">
-            <div class="inner-highlight">
-              💡 <strong>cycle app 提示离例假还剩约一周 → 开开关</strong>，上方 NOW 卡整周提醒你减速。不是停练，是<strong>减一档、把电留给例假</strong>——练完该是<strong>松快、微累</strong>，一旦"累到要反复歇"就是超了。
-            </div>
             <table>
               <tbody>
                 <tr><td><strong>🔥 体能向</strong><br><span style="font-size:.72rem;color:var(--text-hint);">内脏脂肪操 / 有氧操 / 跑步 / 快游</span></td><td><strong>砍最多。</strong>强度降一档：跑步从 180 步频慢跑/快跑 → <strong>130 快步走</strong>（心率 100–110，你验证过最舒服那种）；游泳别冲距离、不追力竭，匀速 300m 就收。单次 ≤20–30min，一周 ≤2 次。</td></tr>
@@ -1961,7 +2026,6 @@
                 <tr><td><strong>🏞️ 户外</strong><br><span style="font-size:.72rem;color:var(--text-hint);">hike / 羽毛球</span></td><td><strong>降当天负荷。</strong>hike 走短程平路，避长距离 / 大上下坡 / 负重（别再来抬担架那种）；羽毛球打娱乐局，别打到大汗对抗。</td></tr>
               </tbody>
             </table>
-            <p style="font-size:.8rem;color:var(--text-hint);">🗓️ 你的满格窗本来就是例假后那两周（该冲就冲）；这张卡只管月末这周，把"硬撑→崩成 0"改成缓坡。</p>
           </div>
         </details>
 
@@ -2497,6 +2561,206 @@
         save();
       });
     });
+  })();
+
+  // ==================== 今天的流水账 ====================
+  // 每天一段文字，存在浏览器 localStorage（summer_liushui_v1 = { 'YYYY-MM-DD': '文字' }）。
+  // 「存到电脑」导出 流水账.json，放进 3-Summer/流水账/ 后 Claude 才读得到。
+  (function setupDayLog() {
+    const KEY = 'summer_liushui_v1';
+    const box = document.getElementById('daylog-text');
+    if (!box) return;
+    const pad = n => String(n).padStart(2, '0');
+    const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+    const label = k => { const d = new Date(k + 'T00:00:00'); return (d.getMonth() + 1) + '/' + d.getDate() + ' 周' + WEEK[d.getDay()]; };
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { data = {}; }
+    const today = ymd(new Date());
+    let timer = 0;
+    const cleared = new Set();   // 这次打开页面后被我清空的日子（合并文件时别把它们捞回来）
+    let cur = today;   // 现在框里写的是哪一天（默认今天，补记时换成选的那天）
+    const saved = document.getElementById('daylog-saved');
+    const dateEl = document.getElementById('daylog-date');
+    const backBtn = document.getElementById('daylog-back');
+    const pick = document.getElementById('daylog-pick');
+    const pickToggle = document.getElementById('daylog-pick-toggle');
+    const hm = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+    // 这里的提示只说「存在浏览器里」——写没写进电脑文件由 autoWrite / 按钮另外报，两件事别混成一句「已保存」
+    function store(skipAuto) {
+      if (box.value.trim()) { data[cur] = box.value; cleared.delete(cur); } else { delete data[cur]; cleared.add(cur); }
+      try { localStorage.setItem(KEY, JSON.stringify(data)); saved.textContent = '已存在浏览器里（还没写进电脑）'; }
+      catch (e) { saved.textContent = '没存上，先复制出来'; }
+      if (!skipAuto && typeof autoWrite === 'function') autoWrite();
+    }
+    function load(day) {
+      clearTimeout(timer); store();          // 换日子前先把手头这天存好
+      cur = day;
+      dateEl.textContent = cur === today ? label(cur) : '正在补 ' + label(cur);
+      backBtn.hidden = cur === today;
+      box.value = data[cur] || '';
+      saved.textContent = '';
+      renderOld();
+    }
+    pick.max = today;
+    pickToggle.addEventListener('click', () => { pick.hidden = !pick.hidden; if (!pick.hidden) pick.focus(); });
+    pick.addEventListener('change', () => { if (pick.value && pick.value <= today) load(pick.value); });
+    backBtn.addEventListener('click', () => { pick.value = ''; pick.hidden = true; load(today); });
+
+    function renderOld() {
+      const wrap = document.getElementById('daylog-old');
+      const keys = Object.keys(data).filter(k => k !== cur && (data[k] || '').trim()).sort().reverse();
+      wrap.innerHTML = '';
+      if (!keys.length) { wrap.textContent = '还没有。'; return; }
+      keys.forEach(k => {
+        const el = document.createElement('div');
+        el.className = 'daylog-old-item';
+        const b = document.createElement('b'); b.textContent = label(k);
+        el.appendChild(b); el.appendChild(document.createTextNode(data[k]));
+        wrap.appendChild(el);
+      });
+    }
+    box.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(store, 400);
+    });
+    // ---- 存到电脑：跟运动数据同一套办法——第一次选位置（选 Claude-今天\流水账.json），
+    //      浏览器记住这个文件，以后点按钮直接覆盖；已经授权过的话边写边自动写进文件。
+    const FH_DB = 'daylog_export_db', FH_STORE = 'handles', FH_KEY = 'file';
+    const IN_FRAME = window.self !== window.top;
+    const exportBtn = document.getElementById('daylog-export');
+    function fhDB() {
+      return new Promise((res, rej) => {
+        const r = indexedDB.open(FH_DB, 1);
+        r.onupgradeneeded = () => r.result.createObjectStore(FH_STORE);
+        r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      });
+    }
+    async function fhGet() {
+      try {
+        const db = await fhDB();
+        return await new Promise((res, rej) => {
+          const r = db.transaction(FH_STORE, 'readonly').objectStore(FH_STORE).get(FH_KEY);
+          r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+        });
+      } catch (e) { return null; }
+    }
+    async function fhPut(h) {
+      try {
+        const db = await fhDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction(FH_STORE, 'readwrite');
+          if (h) tx.objectStore(FH_STORE).put(h, FH_KEY); else tx.objectStore(FH_STORE).delete(FH_KEY);
+          tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+        });
+      } catch (e) {}
+    }
+    // 写之前先把文件里已有、浏览器里却没有的日子并回来——
+    // 万一浏览器数据被清过，不会拿一份空的把电脑上的旧记录盖掉。
+    async function writeFile(h) {
+      try {
+        const old = JSON.parse(await (await h.getFile()).text() || '{}');
+        let merged = false;
+        Object.keys(old || {}).forEach(k => {
+          if (!(k in data) && !cleared.has(k) && typeof old[k] === 'string') { data[k] = old[k]; merged = true; }
+        });
+        if (merged) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} renderOld(); }
+      } catch (e) {}
+      const w = await h.createWritable();
+      await w.write(JSON.stringify(data, null, 2));
+      await w.close();
+    }
+    // 已经授权过就悄悄写一份进文件（不弹任何框）；没授权就什么都不做
+    async function autoWrite() {
+      try {
+        const h = await fhGet();
+        if (h && (await h.queryPermission({ mode: 'readwrite' })) === 'granted') {
+          await writeFile(h);
+          if (await verifyFile(h)) saved.textContent = '✓ 已写进电脑文件 · ' + hm();
+        }
+      } catch (e) {}
+    }
+    // 写完读回来对一遍：文件里的内容跟浏览器里的一样才算存成了
+    async function verifyFile(h) {
+      try { return (await (await h.getFile()).text()) === JSON.stringify(data, null, 2); }
+      catch (e) { return false; }
+    }
+    function downloadFallback() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = '流水账.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      saved.textContent = '✓ 已下载到「下载」文件夹 · ' + hm();
+    }
+    // 2026-11-25 改成跟运动数据导出（运动周总结.html 的 exportFitnessData）一模一样的流程：
+    //   记得上次的位置 → 直接覆盖；没记过 → 弹一次「另存为」选位置并记住；
+    //   主页里嵌着弹不出保存框 → 长出「↗ 新标签页打开」，不再悄悄下载一堆 流水账 (1).json；
+    //   只有浏览器压根不支持选位置时才下载到「下载」文件夹。
+    async function ensurePermission(h) {
+      const opt = { mode: 'readwrite' };
+      if ((await h.queryPermission(opt)) === 'granted') return true;
+      return (await h.requestPermission(opt)) === 'granted';
+    }
+    function linkBtn(id, text, title, fn) {
+      if (document.getElementById(id)) return;
+      const t = document.createElement('button');
+      t.id = id; t.type = 'button'; t.className = 'daylog-link'; t.textContent = text; t.title = title;
+      t.addEventListener('click', fn);
+      exportBtn.insertAdjacentElement('afterend', t);
+    }
+    function showOpenTab() {
+      linkBtn('daylog-open-tab', '↗ 新标签页打开', '主页里嵌着的页面弹不出「另存为」。新标签页单独打开本页就能选位置（内容是同一份）。',
+        () => window.open(location.href.split('#')[0] + '#node-log', '_blank'));
+    }
+    async function updateResetLink() {
+      const has = !!(await fhGet());
+      const old = document.getElementById('daylog-reset-loc');
+      if (!has) { if (old) old.remove(); exportBtn.textContent = '⬇ 存到电脑'; return; }
+      exportBtn.textContent = '📌 ⬇ 存到电脑';
+      linkBtn('daylog-reset-loc', '↻ 改位置', '忘记保存位置，下次重新选', async () => {
+        await fhPut(null); saved.textContent = '已忘记上次位置，下次点「存到电脑」会重新选'; updateResetLink();
+      });
+    }
+    exportBtn.addEventListener('click', async () => {
+      clearTimeout(timer); store(true);
+      if ('showSaveFilePicker' in window) {
+        try {
+          let h = await fhGet();
+          if (h) {
+            saved.textContent = '正在存…（浏览器要是弹出小框，点「允许」）';
+            if (await ensurePermission(h)) {
+              await writeFile(h);
+              saved.textContent = '✓ 已覆盖保存到上次选的位置 · ' + hm();
+              return;
+            }
+            await fhPut(null); updateResetLink();
+            saved.textContent = '权限被拒，请重新选位置';
+          }
+          h = await window.showSaveFilePicker({
+            suggestedName: '流水账.json',
+            types: [{ description: 'JSON 数据', accept: { 'application/json': ['.json'] } }],
+          });
+          await writeFile(h);
+          await fhPut(h); updateResetLink();
+          saved.textContent = '✓ 已保存 · ' + hm() + '。以后点按钮直接覆盖这个文件，不再问。';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') { saved.textContent = '没存：保存框被关掉了'; return; }
+          console.warn('流水账：选位置失败', err);
+          if (IN_FRAME) {
+            showOpenTab();
+            saved.textContent = '这里弹不出保存框 → 点「↗ 新标签页打开」，在新页面再点一次「存到电脑」';
+            return;
+          }
+        }
+      }
+      downloadFallback();
+    });
+    updateResetLink();
+    dateEl.textContent = label(today);
+    box.value = data[today] || '';
+    renderOld();
   })();
 
   // ==================== 阅读 10 分钟打卡 ====================

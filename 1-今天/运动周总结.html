@@ -497,9 +497,14 @@
   }
 
   /* ========== 额外运动 · 加减时间 ========== */
-  .extra-block { padding: 0.85rem 0; border-top: 1px dashed var(--border); }
+  /* 2026-12-08 每项改成可收起（details），默认收起；标题行右侧仍显示本周次数和分钟 */
+  .extra-block { padding: 0.7rem 0; border-top: 1px dashed var(--border); }
   .extra-block:first-of-type { border-top: none; padding-top: 0.2rem; }
-  .extra-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 0.55rem; flex-wrap: wrap; }
+  .extra-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; cursor: pointer; list-style: none; user-select: none; }
+  .extra-head::-webkit-details-marker { display: none; }
+  .extra-head .extra-title::before { content: '▸'; display: inline-block; width: 1.1em; color: var(--text-hint); font-size: .8em; transition: transform .15s; }
+  .extra-block[open] > .extra-head .extra-title::before { transform: rotate(90deg); }
+  .extra-block[open] > .extra-head { margin-bottom: 0.55rem; }
   .extra-title { font-family: 'Noto Serif SC', serif; font-weight: 600; font-size: 0.94rem; }
   .extra-week { font-size: 0.8rem; color: var(--accent); font-weight: 500; }
   .extra-input { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 0.5rem; }
@@ -882,11 +887,11 @@
   <div class="card toc-anchor" id="sec-extra">
     <div style="font-family:'Noto Serif SC',serif;font-weight:600;color:var(--accent);font-size:0.96rem;margin-bottom:0.85rem;">🏃 额外运动 · 加减时间</div>
 
-    <div class="extra-block">
-      <div class="extra-head">
+    <details class="extra-block">
+      <summary class="extra-head">
         <span class="extra-title">🏊 游泳 <span style="font-size:.74rem;color:var(--text-hint);font-weight:400;">· 周二晚陪 Emma 课</span></span>
         <span class="extra-week" id="extra-swim-summary">本周 0 次 · 0 min</span>
-      </div>
+      </summary>
       <div class="extra-lastnote" id="extra-swim-lastnote" style="display:none"></div>
       <div class="extra-input">
         <input type="date" id="swim-date">
@@ -895,13 +900,13 @@
       <textarea class="extra-note" id="swim-note" rows="2" placeholder="这次遇到的问题、下次想注意 / 改善的点……（可留空）"></textarea>
       <button class="extra-add" onclick="extraAdd('swim')">+ 添加这次记录</button>
       <div class="extra-list" id="extra-swim-list"></div>
-    </div>
+    </details>
 
-    <div class="extra-block">
-      <div class="extra-head">
+    <details class="extra-block">
+      <summary class="extra-head">
         <span class="extra-title">⛰️ Hiking</span>
         <span class="extra-week" id="extra-hike-summary">本周 0 次 · 0 min</span>
-      </div>
+      </summary>
       <div class="extra-lastnote" id="extra-hike-lastnote" style="display:none"></div>
       <div class="extra-input">
         <input type="date" id="hike-date">
@@ -910,13 +915,13 @@
       <textarea class="extra-note" id="hike-note" rows="2" placeholder="这次去了哪、路况和体力、下次想注意的点……（可留空）"></textarea>
       <button class="extra-add" onclick="extraAdd('hike')">+ 添加这次记录</button>
       <div class="extra-list" id="extra-hike-list"></div>
-    </div>
+    </details>
 
-    <div class="extra-block">
-      <div class="extra-head">
+    <details class="extra-block">
+      <summary class="extra-head">
         <span class="extra-title">🏃 跑步</span>
         <span class="extra-week" id="extra-run-summary">本周 0 次 · 0 min</span>
-      </div>
+      </summary>
       <div class="extra-lastnote" id="extra-run-lastnote" style="display:none"></div>
       <div class="extra-input">
         <input type="date" id="run-date">
@@ -925,16 +930,16 @@
       <textarea class="extra-note" id="run-note" rows="2" placeholder="这次遇到的问题、下次想注意 / 改善的点……（可留空）"></textarea>
       <button class="extra-add" onclick="extraAdd('run')">+ 添加这次记录</button>
       <div class="extra-list" id="extra-run-list"></div>
-    </div>
+    </details>
 
     <!-- 2026-07-27 撤掉「🚣 划船」录入块：只在度假时出现过一次（7/11–7/12 各 90min）。
          历史数据仍在 extra_exercise_log_v1 里，statsForWeek / 归档渲染仍认 rowing，
          翻回那一周照样看得到，只是不再提供新的录入入口。 -->
-    <div class="extra-block">
-      <div class="extra-head">
+    <details class="extra-block">
+      <summary class="extra-head">
         <span class="extra-title">🧘 JJ 老师瑜伽 <span style="font-size:.74rem;color:var(--text-hint);font-weight:400;">· 周一晚和丈夫</span></span>
         <span class="extra-week" id="extra-yoga-summary">本周 0 次 · 0 min</span>
-      </div>
+      </summary>
       <div class="extra-lastnote" id="extra-yoga-lastnote" style="display:none"></div>
       <div class="extra-input">
         <input type="date" id="yoga-date">
@@ -943,13 +948,13 @@
       <textarea class="extra-note" id="yoga-note" rows="2" placeholder="这次的感受、身体哪里紧 / 松了、和丈夫一起的状态……（可留空）"></textarea>
       <button class="extra-add" onclick="extraAdd('yoga')">+ 添加这次记录</button>
       <div class="extra-list" id="extra-yoga-list"></div>
-    </div>
+    </details>
 
-    <div class="extra-block">
-      <div class="extra-head">
+    <details class="extra-block">
+      <summary class="extra-head">
         <span class="extra-title">🏸 羽毛球 <span style="font-size:.74rem;color:var(--text-hint);font-weight:400;">· 周末下午</span></span>
         <span class="extra-week" id="extra-badminton-summary">本周 0 次 · 0 min</span>
-      </div>
+      </summary>
       <div class="extra-lastnote" id="extra-badminton-lastnote" style="display:none"></div>
       <div class="extra-input">
         <input type="date" id="badminton-date">
@@ -958,7 +963,7 @@
       <textarea class="extra-note" id="badminton-note" rows="2" placeholder="这次遇到的问题、下次想注意 / 改善的点……（可留空）"></textarea>
       <button class="extra-add" onclick="extraAdd('badminton')">+ 添加这次记录</button>
       <div class="extra-list" id="extra-badminton-list"></div>
-    </div>
+    </details>
   </div>
 
 
@@ -969,7 +974,7 @@
       <tbody>
         <tr><td style="white-space:nowrap;"><b>🏃 5 公里</b><br><span style="font-size:.74rem;color:var(--text-hint);">主心骨</span></td><td>超慢跑 180 步频，<b>全程能整句说话</b>。</td></tr>
         <tr><td style="white-space:nowrap;"><b>🏊 游泳 30min</b><br><span style="font-size:.74rem;color:var(--text-hint);">周二晚</span></td><td>目标是<b>不停能游多远</b>：300m → 600m。</td></tr>
-        <tr><td style="white-space:nowrap;"><b>🔥 站立有氧</b></td><td>第 1–4 周 <b>踏步燃脂 24min</b> → 第 5 周起 <b>站立有氧 34min</b> → 第 9 周 搏击 34min。</td></tr>
+        <tr><td style="white-space:nowrap;"><b>🔥 站立有氧</b></td><td>第 1–4 周 <b>踏步燃脂 24min</b> → 第 5 周起 <b>站立有氧 34min</b> → 第 9 周 搏击 19min。</td></tr>
       </tbody>
     </table>
     <table style="margin-top:.5rem;">
@@ -1063,7 +1068,7 @@
         <tr><td class="num">53</td><td>全身塑形哑铃跟练</td><td>冰冰教练</td><td>20min</td><td>站姿</td></tr>
         <tr><td class="num">54</td><td>无蹲跳踏步有氧·瘦全身</td><td>欧阳春晓</td><td>10min</td><td>站姿</td></tr>
         <tr><td class="num">55</td><td>欢乐踏步燃脂有氧</td><td>Zoey</td><td>20min</td><td>站姿</td></tr>
-        <tr><td class="num">56</td><td>搏击燃脂训练·无器械站立</td><td>Jo姐</td><td>30min</td><td>站姿</td></tr>
+        <tr><td class="num">56</td><td>搏击燃脂训练·无器械站立</td><td>Jo姐</td><td>15min</td><td>站姿</td></tr>
         <tr><td class="num">57</td><td>无跑跳全程站立有氧</td><td>费教练</td><td>30min</td><td>站姿</td></tr>
       </tbody>
     </table>
@@ -1159,8 +1164,8 @@
   </div>
   <div class="combo-card combo-stamina" data-combo-id="combo-stamina-boxing">
     <div class="cc-main">
-      <div class="combo-title">搏击燃脂 34min <span style="font-size:.72rem;color:var(--text-hint);font-weight:400;">· 强度</span></div>
-      <div class="combo-flow">一首歌热身（4min）→ Jo姐·搏击燃脂训练·无器械站立（30min）</div>
+      <div class="combo-title">搏击燃脂 19min <span style="font-size:.72rem;color:var(--text-hint);font-weight:400;">· 强度</span></div>
+      <div class="combo-flow">一首歌热身（4min）→ Jo姐·搏击燃脂训练·无器械站立（15min）</div>
     </div>
     <div class="cc-tracker"><button class="counter-btn minus" onclick="comboMinus('combo-stamina-boxing')">−</button><span class="cc-count">0</span><button class="counter-btn plus" onclick="comboPlus('combo-stamina-boxing')">+</button></div>
   </div>
@@ -1336,7 +1341,7 @@
     'combo-stamina-happystep':{ name: '欢乐踏步', mins: 24, goal: 'stamina' },  // 持续
     'combo-stamina-mix':     { name: '燃脂连击', mins: 34, goal: 'stamina' },   // 强化（内脏脂肪操+欢乐踏步）
     'combo-stamina-standing':{ name: '站立有氧', mins: 34, goal: 'stamina' },   // 耐力
-    'combo-stamina-boxing':  { name: '搏击燃脂', mins: 34, goal: 'stamina' },   // 强度
+    'combo-stamina-boxing':  { name: '搏击燃脂', mins: 19, goal: 'stamina' },   // 强度
     // combo-stamina-quick 已退役（簿肌修炼不是跟练、不适合她，2026-05-30 移除卡片）；保留 meta 供历史打卡解析
     'combo-stamina-quick':   { name: '簿肌快练(已退役)', mins: 9, goal: 'stamina' },
     // combo-stamina-power 移到身材向，goal 改为 shape，时长 35（重构为 哑铃#42 + 全身塑形哑铃#53）
@@ -1392,7 +1397,7 @@
     21:15, 22:10, 23:10, 24:10, 25:7, 26:10, 27:10, 28:10, 29:3,
     31:5,
     41:5, 42:15, 43:12, 45:10, 46:4, 47:10, 48:4, 49:4, 50:15, 51:5, 52:5, 53:20,
-    54:10, 55:20, 56:30, 57:30,
+    54:10, 55:20, 56:15, 57:30,
     61:5, 62:10, 63:10, 64:10,   // #63 真空腹 2026-11-09 起 5→10（之前的记录仍按 5 算，见 ACTION_DURATION_HISTORY）
     71:10, 72:5, 73:10, 74:10, 75:20, 77:5,
   };
@@ -1410,7 +1415,13 @@
     try { const s = localStorage.getItem(key); return s ? JSON.parse(s) : fallback; }
     catch(e) { return fallback; }
   }
-  function writeJSON(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+  function writeJSON(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+    // 打卡 / 补记 / 删记录之后，把已经存过的周复盘里那份数字也跟着更新（见 reconcileReviews）
+    if (key === LOG_KEY || key === COMBO_LOG_KEY || key === EXTRA_LOG_KEY) {
+      try { if (reconcileReviews()) renderArchive(); } catch (e) {}
+    }
+  }
 
   let actionLog = readJSON(LOG_KEY, []);
   let comboLog = readJSON(COMBO_LOG_KEY, []);
@@ -1580,6 +1591,28 @@
       if (pctEl) pctEl.textContent = pct + '%';
       el.classList.toggle('met', s.mins[g] >= GOAL_TARGET[g]);
     });
+  }
+
+  // 周复盘保存时会把那周的数字拍一张快照。之后再往那周补记（2026-11-24 她给上周补了 pickleball），
+  // 快照不会自己变，历史列表里就少算。这里把最近 5 周的快照跟现在的记录对一遍：
+  // 记录条数或额外运动分钟数对不上就重算（复盘文字和保存时间不动）。更早的周不碰，免得动到旧历史。
+  function reconcileReviews() {
+    const sig = s => {
+      const c = s.counts || {}, x = s.extras || {};
+      return (c.stamina || 0) + (c.shape || 0) + (c.rest || 0) + '|' +
+             Object.keys(x).reduce((t, k) => t + (x[k].mins || 0), 0);
+    };
+    const cutoff = Date.now() - 35 * 24 * 60 * 60 * 1000;
+    let changed = false;
+    Object.keys(reviews).forEach(k => {
+      const r = reviews[k];
+      const startMs = new Date(k + 'T00:00:00').getTime();
+      if (!r || !r.data || !(startMs >= cutoff)) return;
+      const live = statsForWeek(startMs);
+      if (sig(live) !== sig(r.data)) { r.data = live; changed = true; }
+    });
+    if (changed) localStorage.setItem(REVIEW_KEY, JSON.stringify(reviews));
+    return changed;
   }
 
   let archiveExpanded = false;
@@ -2287,6 +2320,7 @@
     comboLog = readJSON(COMBO_LOG_KEY, []);
     extraLog = readJSON(EXTRA_LOG_KEY, []);
     reviews = readJSON(REVIEW_KEY, {});
+    try { reconcileReviews(); } catch (e) {}
     renderAll();
     renderExtra();
     renderArchive();
@@ -2731,6 +2765,7 @@
   initExtraDates();
   renderAll();
   renderExtra();
+  try { reconcileReviews(); } catch (e) {}   // 打开页面时先把周复盘快照对一遍
   renderArchive();
   updateCounts();          // 组合数 / 动作数随实际内容更新（须在 custom 行插入后）
   initScrollSpy();         // 侧栏高亮当前区块

@@ -782,7 +782,29 @@
     text-decoration-style: dotted;
   }
 
-  /* ============ iii. 情境库 网格 ============ */
+  /* ============ ii. 快速诊断（2026-12-18）：勾症状 → 从情境库的卡里抽出对应那几行 ============ */
+  .tri-row { display: flex; gap: 0.7rem; align-items: baseline; margin-bottom: 0.55rem; }
+  .tri-g { flex: 0 0 2.4rem; font-family: 'Noto Serif SC', serif; font-size: 0.8rem; font-weight: 600; color: var(--text-hint); }
+  .tri-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tri-chip {
+    font-family: inherit; font-size: 0.84rem; line-height: 1.5;
+    color: var(--text-secondary); background: var(--surface);
+    border: 1px solid var(--border-dark); border-radius: 99px;
+    padding: 4px 13px; cursor: pointer;
+  }
+  .tri-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tri-bar { display: flex; align-items: center; gap: 0.8rem; margin: 0.9rem 0 0.7rem; font-size: 0.78rem; color: var(--text-hint); min-height: 1.4rem; }
+  .tri-clear { font-family: inherit; font-size: 0.76rem; color: var(--text-hint); background: none; border: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .tri-result { display: grid; gap: 0.6rem; }
+  .tri-result .protocol-card-body td:first-child { width: 26%; }
+  .tri-why { font-size: 0.7rem; color: var(--text-hint); }
+  .tri-go { font-size: 0.76rem; color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-mid); }
+  .tri-line { font-size: 0.86rem; color: var(--text-secondary); }
+  .tri-more > summary { font-size: 0.78rem; color: var(--text-hint); cursor: pointer; padding: 0.3rem 0; }
+  .tri-more[open] > summary { margin-bottom: 0.6rem; }
+  .tri-more .tri-inner { display: grid; gap: 0.6rem; }
+
+  /* ============ iv. 情境库 网格 ============ */
   .protocol-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -1118,6 +1140,10 @@
   .rc-input:focus { outline: none; border-color: var(--gold); }
   .rc-note { line-height: 1.6; min-height: 2.7rem; }
 
+  /* ============ 睡前程序打卡 ============ */
+  .bedtime-checkin { margin-top: 0.95rem; }
+  .bedtime-checkin .rc-btn.done { cursor: pointer; }
+
   /* ============ 今天的流水账 ============ */
   .daylog-date { font-size: 0.78rem; color: var(--text-hint); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
   .daylog-link { font: inherit; font-size: 0.74rem; border: 0; background: none; padding: 0; color: var(--text-hint); text-decoration: underline; cursor: pointer; }
@@ -1430,10 +1456,12 @@
     <div class="side-toc-title">Contents</div>
     <ol>
       <li><a href="#sec-today" class="active">今日动态</a></li>
+      <li><a href="#sec-triage">快速诊断</a></li>
       <li class="toc-group" data-toc-group="rhythm"><a href="#sec-rhythm">今日节奏</a><button class="toc-toggle" type="button" aria-expanded="false" aria-label="展开或收起今日节奏的时段">▸</button>
         <ul class="toc-sub">
           <li><a href="#node-day">🌞 一天的弧线</a></li>
           <li><a href="#node-reading">📖 阅读 10 分钟</a></li>
+          <li><a href="#node-bedtime">🌙 睡前程序</a></li>
           <li><a href="#node-log">📝 今天的流水账</a></li>
         </ul>
       </li>
@@ -1455,8 +1483,6 @@
           <li><a href="#protocol-phone">📱 手机习惯</a></li>
           <li><a href="#protocol-garden">🌱 精神花园</a></li>
           <li class="toc-cat">🌹 今日状态</li>
-          <li><a href="#protocol-lowenergy">🔋 低电模式</a></li>
-          <li><a href="#protocol-shutdown">🌙 满载日关机</a></li>
           <li><a href="#protocol-preperiod">🐢 经期前减速</a></li>
           <li><a href="#protocol-period">🌹 经期护理</a></li>
           <li class="toc-cat">🗓️ 日常节律</li>
@@ -1502,10 +1528,24 @@
 
     </section>
 
-    <!-- ============ ii. 今日节奏 时间线 ============ -->
-    <section class="section toc-anchor" id="sec-rhythm">
+    <!-- ============ ii. 快速诊断（2026-12-18：状态差时不用自己判断该翻哪张卡；内容全部现抽自情境库，不另存一份） ============ -->
+    <section class="section toc-anchor" id="sec-triage">
       <div class="section-header">
         <span class="num">ii.</span>
+        <h2>快速诊断</h2>
+        <span class="desc">不舒服时 · 勾上现在有的 · 下面直接出该用的卡</span>
+      </div>
+      <div id="triage">
+        <div id="tri-groups"></div>
+        <div class="tri-bar"><span id="tri-count"></span><button type="button" class="tri-clear" id="tri-clear" hidden>清空</button></div>
+        <div class="tri-result" id="tri-result"></div>
+      </div>
+    </section>
+
+    <!-- ============ iii. 今日节奏 时间线 ============ -->
+    <section class="section toc-anchor" id="sec-rhythm">
+      <div class="section-header">
+        <span class="num">iii.</span>
         <h2>今日节奏</h2>
         <span class="desc">3 张 · 一天的弧线 + 阅读 + 流水账 · 点标题展开/收起</span>
       </div>
@@ -1571,6 +1611,22 @@
           </div>
         </details>
 
+        <!-- 睡前程序打卡（2026-12-15 她要的：点一下＝今天走了，没点＝没走；凌晨 5 点前算前一天） -->
+        <details class="timeline-node" id="node-bedtime" open>
+          <summary class="node-head">
+            <div class="node-headings">
+              <h3>🌙 睡前程序 <span class="sub">关闭屏幕 → 由暖到凉 → 由亮到暗 → 整理归纳 → 写幸福日记 → 简单拉伸 → 冥想</span></h3>
+            </div>
+            <span class="node-arrow">▸</span>
+          </summary>
+          <div class="timeline-node-body">
+            <div class="bedtime-checkin" id="bedtime-checkin">
+              <button type="button" id="bt-btn" class="rc-btn">✓ 今天走了睡前程序</button>
+              <div class="rc-week" id="bt-week"></div>
+            </div>
+          </div>
+        </details>
+
         <!-- 3. 今天的流水账（2026-11-17 加：自动存在浏览器里，点「存到电脑」导出给 Claude 读） -->
         <details class="timeline-node" id="node-log" open>
           <summary class="node-head">
@@ -1602,10 +1658,10 @@
       </div>
     </section>
 
-    <!-- ============ iii. 情境库 ============ -->
+    <!-- ============ iv. 情境库 ============ -->
     <section class="section toc-anchor" id="sec-protocols">
       <div class="section-header">
-        <span class="num">iii.</span>
+        <span class="num">iv.</span>
         <h2>情境库</h2>
         <span class="desc">🌹 玫瑰边＝今日状态开关，点开就生效 · 其余点开查阅</span>
       </div>
@@ -1649,7 +1705,7 @@
               <div class="pw-row"><span class="pw-k">变换频道</span><span class="pw-v"><a class="pw-link" href="#protocol-garden">精神花园</a> · <a class="pw-link" href="穿搭.html" target="_blank">穿搭</a> · 亲近大自然 · <a class="pw-link" href="#protocol-weekly">周固定</a></span></div>
               <div class="pw-row"><span class="pw-k">摆脱悲观</span><span class="pw-v">看<a class="pw-link" href="#node-day">幸福日记</a></span></div>
               <div class="pw-row"><span class="pw-k">保持专注</span><span class="pw-v"><a class="pw-link" href="#protocol-presence">专注当下</a></span></div>
-              <div class="pw-row"><span class="pw-k">巩固思维</span><span class="pw-v"><a class="pw-link" href="#protocol-shutdown">满载日关机</a> · <a class="pw-link" href="#protocol-sleep">睡眠革命</a></span></div>
+              <div class="pw-row"><span class="pw-k">巩固思维</span><span class="pw-v"><a class="pw-link" href="#protocol-sleep">睡眠革命</a></span></div>
             </div>
 
             <div class="pw-quad q-will">
@@ -1922,92 +1978,6 @@
         </details>
 
         <div class="protocol-cat">🌹 今日状态 · 点开就生效</div>
-        <details class="protocol-card state-card" id="protocol-lowenergy">
-          <summary>
-            <span class="icon">🔋</span>
-            <div>
-              <div class="title">今天电量低？</div>
-              <div class="hint">点开＝进入降档 · 只管今天，明天自动归零</div>
-            </div>
-            <span class="le-switch" id="le-switch" role="switch" aria-checked="false" aria-label="低电模式"><span class="le-knob"></span></span>
-          </summary>
-          <div class="protocol-card-body le-card-body">
-            <div class="le-reframe">
-              低电<strong>不是你掉链子，是身体在如期工作</strong>。今天唯一的任务：降档、<strong>不追加"我怎么又没做到"的自我审判</strong>。退缩警戒线只有一条——「<strong>连独处、看剧都没意思了</strong>」；没到，你就稳稳在健康区间里。
-            </div>
-
-            <div class="le-group">
-              <div class="le-group-title">🤸 运动 · 做一个动作就赢</div>
-              <ul class="le-list">
-                <li>10 分钟是上限不是任务，0 分钟也不欠谁。</li>
-              </ul>
-              <a class="combo-row" href="运动周总结.html" target="_blank">
-                <span class="cp-title">🌿 全程躺练 10min</span>
-                <span class="cp-flow">全程躺着、零出力，跟着做完就够</span>
-              </a>
-              <a class="combo-row" href="运动周总结.html" target="_blank">
-                <span class="cp-title">🌿 睡前 30min</span>
-                <span class="cp-flow">全程躺练（10min）→ 掰正骨盆懒人版（5min）→ 仙人揉腹（10min）→ 自我肯定冥想（5min）</span>
-              </a>
-              <div class="le-links">
-                <a class="le-link" href="#protocol-period">🌹 经期：避免高冲击动作清单</a>
-              </div>
-            </div>
-
-            <div class="le-group">
-              <div class="le-group-title">🧸 陪 Emma · "在场"就够</div>
-              <ul class="le-list">
-                <li>窝沙发看一集 / 让她讲你只听、只抱着——<strong>不用讲解、不用引导</strong>。</li>
-                <li>睡前早点交给 Eric，不愧疚：空电的一晚 ≠ 对她的爱出问题。</li>
-              </ul>
-            </div>
-
-            <div class="le-group">
-              <div class="le-group-title">🍵 吃 & 家务 · 门槛压到地板</div>
-              <ul class="le-list">
-                <li><strong>吃：</strong>照常吃别克扣，低电更需要稳定供能。</li>
-                <li><strong>家务：</strong>只做"不做会拖累明天"的，其余顺延，<strong>不进明日待办</strong>。</li>
-              </ul>
-              <div class="le-links">
-                <a class="le-link" href="#protocol-shutdown">🌙 今天也熬不住？走关机轨道</a>
-              </div>
-            </div>
-          </div>
-        </details>
-
-        <details class="protocol-card state-card" id="protocol-shutdown">
-          <summary>
-            <span class="icon">🌙</span>
-            <div>
-              <div class="title">满载日关机轨道</div>
-              <div class="hint">点开＝今天满载 · 晚上走关机 · 隔天归零</div>
-            </div>
-            <span class="le-switch" id="fl-switch" role="switch" aria-checked="false" aria-label="满载日状态"><span class="le-knob"></span></span>
-          </summary>
-          <div class="protocol-card-body">
-            <p>累却清醒、越熬越精神的那天——<strong>不靠自己撑，靠音轨带你睡着</strong>。</p>
-            <table>
-              <thead><tr><th>什么时候</th><th>顺手做掉</th></tr></thead>
-              <tbody>
-                <tr><td><strong>🗓️ 周三晚</strong></td><td>① 周五要做的事排好（周四不碰排程）<br>② 耳机充电 · 选好音轨（默认颂钵助眠 20min）</td></tr>
-                <tr><td><strong>🚪 周四出门前</strong></td><td>床头放一杯能温的牛奶 / 水</td></tr>
-              </tbody>
-            </table>
-            <p style="margin-top:.6rem;color:var(--text-primary);font-weight:500;">这天只做 4 步：</p>
-            <table>
-              <tbody>
-                <tr><td><strong>🧠 卸脑</strong></td><td>日记最多一句，可跳过</td></tr>
-                <tr><td><strong>📱 派活</strong></td><td>躺下戴耳机，手机只放音轨然后扣一边</td></tr>
-                <tr><td><strong>🎧 被带走</strong></td><td>跟着音轨躺着走、零出力</td></tr>
-                <tr><td><strong>🛁 加码</strong></td><td>热水澡 / 泡脚 + 温牛奶</td></tr>
-              </tbody>
-            </table>
-            <div class="inner-highlight">
-              <strong>成功标准</strong>：没刷手机硬熬、被音轨带睡着就赢（<strong>中段醒了想刷？叫老公一声</strong>）。日记没写、明天没排都不算输。<strong>早躺不是失败，是这天唯一正确的赢法。</strong>
-            </div>
-          </div>
-        </details>
-
         <details class="protocol-card state-card" id="protocol-preperiod">
           <summary>
             <span class="icon">🐢</span>
@@ -2092,7 +2062,7 @@
                 <tr><td><strong>周一</strong></td><td>JJ 老师瑜伽 1h</td></tr>
                 <tr><td><strong>周二晚</strong></td><td>Emma 游泳课</td></tr>
                 <tr><td><strong>周三晚</strong></td><td>🛒 采购日</td></tr>
-                <tr><td><strong>周四晚</strong></td><td>🌙 满载日 → 走<a href="#protocol-shutdown" style="color:var(--accent);">关机轨道</a></td></tr>
+                <tr><td><strong>周四晚</strong></td><td>🌙 满载日</td></tr>
                 <tr><td><strong>周五晚</strong></td><td>🎬 电影之夜</td></tr>
                 <tr><td><strong>周六早</strong></td><td>Emma 攀岩课 → 全家 brunch 🥞<br><span style="font-size:.72rem;color:var(--text-hint);">全周最开心的时刻，不排家务、不排任务</span></td></tr>
                 <tr><td><strong>周日上午</strong></td><td>🧹 清洁日</td></tr>
@@ -2239,9 +2209,7 @@
     document.getElementById('now-tip').textContent =
       lowEnergyOn ? LOW_TIP : fullloadOn ? FULLLOAD_TIP : periodOn ? PERIOD_TIP : preperiodOn ? PREPERIOD_TIP : phase.tip;
     // 有状态开启时，「查看详情」跳到对应状态卡（优先级同 tip）；否则跳当前时段
-    const stateAnchor = lowEnergyOn ? '#protocol-lowenergy'
-                      : fullloadOn  ? '#protocol-shutdown'
-                      : periodOn    ? '#protocol-period'
+    const stateAnchor = periodOn    ? '#protocol-period'
                       : preperiodOn ? '#protocol-preperiod'
                       : null;
     document.getElementById('now-anchor').setAttribute('href', stateAnchor || phase.anchor);
@@ -2306,8 +2274,6 @@
     apply(load());
   }
 
-  setupStateCard({ cardId:'protocol-lowenergy', swId:'le-switch', key:'low_energy_mode_v1', daily:true,  bodyClass:'le-on', setFlag:v => lowEnergyOn = v });
-  setupStateCard({ cardId:'protocol-shutdown',  swId:'fl-switch', key:'fullload_mode_v1',   daily:true,  setFlag:v => fullloadOn = v });
   setupStateCard({ cardId:'protocol-period',    swId:'pe-switch', key:'period_mode_v1',     daily:false, setFlag:v => periodOn = v });
   setupStateCard({ cardId:'protocol-preperiod', swId:'pp-switch', key:'preperiod_mode_v1',  daily:false, setFlag:v => preperiodOn = v });
 
@@ -2512,6 +2478,180 @@
         }));
       });
     });
+  })();
+
+  // ==================== 快速诊断 ====================
+  // 勾症状 → 按「身体 → 情绪 → 脑子」的顺序列出该用的卡，并从那张卡里现抽出对应的行。
+  // 卡的内容只有情境库里那一份，这里不存副本：改了卡，这里自动跟着变。
+  // 加症状＝在 SYM 里加一行；rows 写目标卡第一列的小标题（'=' 开头＝完全相等，否则＝包含）。
+  (function setupTriage(){
+    const groupsEl = document.getElementById('tri-groups');
+    if (!groupsEl) return;
+    const resultEl = document.getElementById('tri-result');
+    const countEl  = document.getElementById('tri-count');
+    const clearEl  = document.getElementById('tri-clear');
+
+    const C = (card, rows) => ({ card, rows: rows || null });          // 情境库里的卡（rows 省略＝整张）
+    const L = (href, label, note) => ({ href, label, note });         // 别的页面
+    const T = (label, note) => ({ text: label, note });               // 没有卡的一句话
+
+    const GROUPS = [['body', '身体'], ['emo', '情绪'], ['mind', '脑子']];
+    const SYM = [
+      { id:'head',   g:'body', label:'头疼、头沉',        rx:() => (periodOn ? [C('protocol-period', ['身体', '作息'])] : []).concat([C('protocol-sleep', ['日间小睡']), C('protocol-shoulder', ['还是紧'])]) },
+      { id:'sleepy', g:'body', label:'困、眼涩、没睡好',  rx:() => [C('protocol-sleep', ['日间小睡', '固定起床点', '睡前程序'])] },
+      { id:'wired',  g:'body', label:'累了却不想睡',      rx:() => [C('protocol-sleep', ['睡前程序']), C('protocol-phone', ['晚上累了', '=睡前'])] },
+      { id:'weak',   g:'body', label:'乏、没力气',        rx:() => (periodOn ? [C('protocol-period', ['饱足', '作息'])] : []).concat([C('protocol-sleep', ['日间小睡']), C('protocol-iron', ['怎么吃'])]) },
+      { id:'bloat',  g:'body', label:'肚子胀、撑',        rx:() => [C('protocol-breath', ['🔀', '🎈'])].concat(periodOn ? [C('protocol-period', ['饮食', '身体'])] : [C('protocol-corebreath')]).concat([C('protocol-party', ['事后']), L('饮食.html', '饮食页', '下一顿照着挑')]) },
+      { id:'chest',  g:'body', label:'胸闷、气不顺',      rx:() => [C('protocol-breath', ['🐌', '🎈', '🫁'])] },
+      { id:'neck',   g:'body', label:'肩颈紧',            rx:() => [C('protocol-shoulder')] },
+      { id:'eat',    g:'body', label:'一直想吃、越吃越撑', rx:() => (periodOn || preperiodOn ? [C('protocol-period', ['饱足'])] : []).concat([L('饮食.html', '饮食页', '按现在的状态筛')]) },
+      { id:'stiff',  g:'body', label:'坐久了、几天没动',  rx:() => [C('protocol-hitch', ['手和脚空']), L('运动周总结.html', '运动页', '按现在这个时刻挑一个')] },
+      { id:'pre',    g:'body', label:'例假快来了',        rx:() => [C('protocol-preperiod')] },
+      { id:'period', g:'body', label:'例假中',            rx:() => [C('protocol-period')] },
+
+      { id:'anx',    g:'emo',  label:'焦虑、坐不住',      rx:() => [L('穿搭.html', '穿搭页', '整理衣柜、整理穿搭'), C('protocol-declutter', ['衣服']), C('protocol-breath', ['🎈'])] },
+      { id:'emma',   g:'emo',  label:'烦、对 Emma 没耐心', rx:() => [C('protocol-breath', ['🎈']), L('../4-Emma/这样做大家都开心.html', '这样做大家都开心', '肯定 / 允许 / 支持 / 沟通')] },
+      { id:'people', g:'emo',  label:'对人不满、憋着',    rx:() => [C('protocol-relations')] },
+      { id:'expect', g:'emo',  label:'心情跟着别人走',    rx:() => [C('protocol-noexpect')] },
+      { id:'flat',   g:'emo',  label:'不开心、不享受',    rx:() => [T('幸福日记', '翻以前写的，再写今天的'), C('protocol-garden')] },
+      { id:'party',  g:'emo',  label:'聚会前后被掏空',    rx:() => [C('protocol-party')] },
+
+      { id:'dark',    g:'mind', label:'悲观、尽想坏的',     rx:() => [C('protocol-presence'), T('幸福日记', '翻以前写的')] },
+      { id:'scatter', g:'mind', label:'没法专注、事一堆',   rx:() => [C('protocol-presence')] },
+      { id:'phone',   g:'mind', label:'老想拿手机、停不下', rx:() => [C('protocol-phone', ['=想拿手机', '拿起来之前', '晚上累了', '破功了'])] },
+      { id:'bored',   g:'mind', label:'无聊、不知道做什么',     rx:() => [C('protocol-garden'), C('protocol-hitch')] },
+      { id:'stuck',   g:'mind', label:'想做的事做不起来',   rx:() => [C('protocol-hitch')] },
+      { id:'empty',   g:'mind', label:'没意义、空、冷漠',   rx:() => [C('protocol-being'), L('../2-我的智慧/与神对话1.html', '与神对话', '翻开读一段')] }
+    ];
+
+    // 选中的症状只记今天
+    const KEY = 'triage_sel_v1';
+    let sel = new Set();
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d && d.date === todayStr() && Array.isArray(d.ids)) sel = new Set(d.ids);
+    } catch(e){}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ date: todayStr(), ids: [...sel] })); } catch(e){} };
+
+    groupsEl.innerHTML = GROUPS.map(([g, name]) =>
+      '<div class="tri-row"><span class="tri-g">' + name + '</span><div class="tri-chips">' +
+      SYM.filter(x => x.g === g).map(x => '<button type="button" class="tri-chip" data-id="' + x.id + '">' + x.label + '</button>').join('') +
+      '</div></div>').join('');
+
+    // 从目标卡里抽行；抽不到就给整张
+    function extract(cardEl, keys) {
+      const body = cardEl.querySelector('.protocol-card-body');
+      const out = document.createElement('div');
+      if (keys && keys.length) {
+        const hit = [...body.querySelectorAll('tr')].filter(tr => {
+          const st = tr.querySelector('td:first-child strong');
+          const t = st ? st.textContent.trim() : '';
+          return t && keys.some(k => k[0] === '=' ? t === k.slice(1) : t.includes(k));
+        });
+        if (hit.length) {
+          const table = document.createElement('table'), tb = document.createElement('tbody');
+          hit.forEach(tr => tb.appendChild(tr.cloneNode(true)));
+          table.appendChild(tb); out.appendChild(table);
+          return out;
+        }
+      }
+      [...body.children].forEach(ch => out.appendChild(ch.cloneNode(true)));
+      return out;
+    }
+
+    function build() {
+      // 合并：同一张卡被几个症状点到，行取并集
+      const list = [], idx = {};
+      // 先排每个症状的第一张卡，再排第二张……这样前三张不会全被同一个症状占掉
+      const chosen = SYM.filter(x => sel.has(x.id)).map(x => ({ x, rx: x.rx() }));
+      const depth = Math.max(0, ...chosen.map(c => c.rx.length));
+      for (let i = 0; i < depth; i++) chosen.forEach(({ x, rx }) => {
+        [rx[i]].filter(Boolean).forEach(r => {
+          const k = r.card || r.href || ('t:' + r.text);
+          let e = idx[k];
+          if (!e) { e = idx[k] = { r, rows: r.rows ? [...r.rows] : null, whole: r.card && !r.rows, why: [] }; list.push(e); }
+          else if (r.card) { if (!r.rows) e.whole = true; else if (e.rows) r.rows.forEach(v => { if (!e.rows.includes(v)) e.rows.push(v); }); }
+          if (!e.why.includes(x.label)) e.why.push(x.label);
+        });
+      });
+      return list;
+    }
+
+    function entryEl(e, open) {
+      const r = e.r;
+      const d = document.createElement('details');
+      d.className = 'protocol-card';
+      d.open = open;
+      let icon = '→', title = r.label || r.text, bodyEl = document.createElement('div');
+      if (r.card) {
+        const cardEl = document.getElementById(r.card);
+        if (!cardEl) return null;
+        icon  = (cardEl.querySelector('summary .icon')  || {}).textContent || '';
+        title = (cardEl.querySelector('summary .title') || {}).textContent || '';
+        bodyEl = extract(cardEl, e.whole ? null : e.rows);
+        const p = document.createElement('p');
+        p.innerHTML = '<a class="tri-go" href="#' + r.card + '" data-go="' + r.card + '">去看整张卡 →</a>';
+        p.style.marginTop = '0.6rem';
+        bodyEl.appendChild(p);
+      } else if (r.href) {
+        icon = '📄';
+        bodyEl.innerHTML = '<p class="tri-line">' + r.note + ' · <a class="tri-go" href="' + r.href + '" target="_blank">打开' + r.label + ' →</a></p>';
+      } else {
+        icon = '📔';
+        bodyEl.innerHTML = '<p class="tri-line">' + r.note + '</p>';
+      }
+      bodyEl.className = 'protocol-card-body';
+      const sm = document.createElement('summary');
+      sm.innerHTML = '<span class="icon">' + icon + '</span><div><div class="title">' + title + '</div><div class="tri-why">' + e.why.join(' · ') + '</div></div><span class="arrow">›</span>';
+      d.appendChild(sm); d.appendChild(bodyEl);
+      return d;
+    }
+
+    const FIRST = 3; // 一次只摆三张，其余收起来
+    function render() {
+      groupsEl.querySelectorAll('.tri-chip').forEach(b => b.classList.toggle('on', sel.has(b.dataset.id)));
+      resultEl.innerHTML = '';
+      const list = build();
+      clearEl.hidden = !sel.size;
+      countEl.textContent = !sel.size ? '' : '从上往下做，第一张已展开';
+      let more = null;
+      list.forEach((e, i) => {
+        const el = entryEl(e, i === 0);
+        if (!el) return;
+        if (i < FIRST) { resultEl.appendChild(el); return; }
+        if (!more) {
+          more = document.createElement('details');
+          more.className = 'tri-more';
+          more.innerHTML = '<summary>后面还有 ' + (list.length - FIRST) + ' 张，前三张做完再看</summary><div class="tri-inner"></div>';
+          resultEl.appendChild(more);
+        }
+        more.querySelector('.tri-inner').appendChild(el);
+      });
+    }
+
+    groupsEl.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.tri-chip');
+      if (!b) return;
+      sel.has(b.dataset.id) ? sel.delete(b.dataset.id) : sel.add(b.dataset.id);
+      save(); render();
+    });
+    clearEl.addEventListener('click', () => { sel.clear(); save(); render(); });
+
+    // 「去看整张卡」：展开目标卡并滚过去（状态卡不展开——展开＝进入该状态）
+    resultEl.addEventListener('click', (ev) => {
+      const a = ev.target.closest('a[data-go]');
+      if (!a) return;
+      const el = document.getElementById(a.dataset.go);
+      if (!el) return;
+      ev.preventDefault();
+      if (el.tagName === 'DETAILS' && !el.classList.contains('state-card')) el.open = true;
+      el.classList.remove('toc-focus'); void el.offsetWidth; el.classList.add('toc-focus');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 80), behavior: 'smooth' });
+      }));
+    });
+
+    render();
   })();
 
   // ==================== 清洁日打卡 ====================
@@ -2761,6 +2901,46 @@
     dateEl.textContent = label(today);
     box.value = data[today] || '';
     renderOld();
+  })();
+
+  // ==================== 睡前程序打卡 ====================
+  // 点一下＝那天走了睡前程序，再点一下取消；凌晨 5 点前算前一天；本周小圆点可点来补
+  (function setupBedtimeCheckin(){
+    const root = document.getElementById('bedtime-checkin');
+    if (!root) return;
+    const KEY = 'summer_bedtime_v1';
+    const btn = root.querySelector('#bt-btn'), week = root.querySelector('#bt-week');
+    const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const logicalNow = () => { const d = new Date(); if (d.getHours() < 5) d.setDate(d.getDate()-1); return d; };
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ data = {}; }
+    function toggle(k){
+      if (data[k]) delete data[k]; else data[k] = 1;
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+      render();
+    }
+    function render(){
+      const now = logicalNow(), todayKey = ymd(now);
+      const done = !!data[todayKey];
+      btn.classList.toggle('done', done);
+      btn.textContent = done ? '✓ 今天已打卡（再点一下取消）' : '✓ 今天走了睡前程序';
+      btn.onclick = () => toggle(todayKey);
+      const names = ['一','二','三','四','五','六','日'];
+      const dow = (now.getDay()+6)%7;
+      const monday = new Date(now); monday.setDate(now.getDate()-dow);
+      let html = '';
+      for (let i=0;i<7;i++){
+        const d = new Date(monday); d.setDate(monday.getDate()+i);
+        const k = ymd(d), filled = !!data[k], isFuture = k > todayKey;
+        html += '<div class="rc-day' + (filled?' filled':'') + (k===todayKey?' today':'') +
+          (isFuture?' future':' clickable') + '" data-key="' + k + '">' +
+          '<div class="rc-day-dot">' + (filled?'✓':'') + '</div>' +
+          '<div class="rc-day-label">' + names[i] + '</div></div>';
+      }
+      week.innerHTML = html;
+      week.querySelectorAll('.rc-day.clickable').forEach(el => el.addEventListener('click', () => toggle(el.dataset.key)));
+    }
+    render();
   })();
 
   // ==================== 阅读 10 分钟打卡 ====================
